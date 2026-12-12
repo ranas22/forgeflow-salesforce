@@ -18,4 +18,4 @@ ENV ASPNETCORE_ENVIRONMENT=Production
 COPY --from=backend-build /app/publish ./
 COPY --from=frontend-build /src/frontend/dist ./wwwroot
 EXPOSE 10000
-ENTRYPOINT ["sh", "-c", "dotnet ForgeFlow.Api.dll --urls http://0.0.0.0:${PORT:-10000}"]
+ENTRYPOINT ["sh", "-c", "dotnet SalesforceConsulting.Api.dll --urls http://0.0.0.0:${PORT:-10000}"]
