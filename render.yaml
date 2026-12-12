@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: forgeflow
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ConnectionStrings__DefaultConnection
+        fromDatabase:
+          name: forgeflow-db
+          property: connectionString
+      - key: Database__Provider
+        value: Postgres
+      - key: Jwt__Issuer
+        value: ForgeFlow.Api
+      - key: Jwt__Audience
+        value: ForgeFlow.Admin
+      - key: Jwt__Key
+        generateValue: true
+      - key: Admin__Email
+        sync: false
+      - key: Admin__Password
+        sync: false
+      - key: Smtp__Host
+        sync: false
+      - key: Smtp__Port
+        value: "587"
+      - key: Smtp__Username
+        sync: false
+      - key: Smtp__Password
+        sync: false
+      - key: Smtp__FromEmail
+        sync: false
+      - key: Smtp__FromName
+        value: ForgeFlow
+      - key: Smtp__UseSsl
+        value: "true"
+      - key: Smtp__AlertRecipient
+        sync: false
+      - key: Cors__Origins__0
+        value: https://forgeflow.onrender.com
+
+databases:
+  - name: forgeflow-db
+    plan: free
+    databaseName: forgeflow
+    user: forgeflow
